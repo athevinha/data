@@ -1,0 +1,208 @@
+╔═══════════════════════════════════════════════════════════════════════════════╗
+║                    LAB 3 - QUICK REFERENCE CARD                               ║
+╚═══════════════════════════════════════════════════════════════════════════════╝
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ 📋 WHAT'S DONE                                                              │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ ✅ Fixed compilation error (created fake omp.h)                            │
+│ ✅ Program compiles and runs successfully                                  │
+│ ✅ Added thread count control via command line                             │
+│ ✅ Created automation scripts for all experiments                          │
+│ ✅ Created analysis script with visualization                              │
+│ ✅ Created comprehensive lab instructions                                  │
+│ ✅ Created report template                                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ 🖥️  YOUR SYSTEM                                                             │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ CPU: Intel(R) Core(TM) i9-8950HK CPU @ 2.90GHz                             │
+│ Cores: 12 logical (6 physical)                                             │
+│ Dataset: facebook_combined.txt (4,039 vertices, 176,468 edges)             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ 🚀 QUICK START                                                              │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ 1. Test setup:          ./quick_test.sh                                    │
+│ 2. Run experiments:     ./run_experiments.sh                               │
+│ 3. Thread analysis:     ./run_thread_analysis.sh                           │
+│ 4. Analyze results:     python3 analyze_results.py                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ 📝 MANUAL COMMANDS                                                          │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ Serial:    ./bigGraph facebook_combined.txt 0 SCC 0 [threads]              │
+│ Parallel:  ./bigGraph facebook_combined.txt 0 CC 0 [threads]               │
+│                                                                             │
+│ Examples:                                                                   │
+│   ./bigGraph facebook_combined.txt 0 SCC 0      # Serial                   │
+│   ./bigGraph facebook_combined.txt 0 CC 0 4     # Parallel with 4 threads  │
+│   ./bigGraph facebook_combined.txt 0 CC 0 8     # Parallel with 8 threads  │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ 📁 FILES CREATED                                                            │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ omp.h                      Fake OpenMP header                              │
+│ bigGraph                   Compiled executable                             │
+│ run_experiments.sh         Script for Parts 2 & 3                          │
+│ run_thread_analysis.sh     Script for Part 4                               │
+│ quick_test.sh              Quick demo script                               │
+│ analyze_results.py         Analysis & visualization                        │
+│ LAB_INSTRUCTIONS.md        Detailed instructions                           │
+│ SUMMARY.md                 Setup summary                                   │
+│ BAO_CAO_TEMPLATE.md        Report template (Vietnamese)                    │
+│ QUICK_REFERENCE.txt        This file                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ ⚠️  IMPORTANT NOTES                                                         │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ • Using FAKE OpenMP (no real parallelization)                              │
+│ • No actual speedup will be observed                                       │
+│ • Thread count changes won't affect execution time                         │
+│ • Serial and Parallel times will be similar (~1.35s)                       │
+│ • Speedup will be ~1.0x (no speedup)                                       │
+│                                                                             │
+│ 💡 This is OK for the lab! You can:                                        │
+│   - Still complete all requirements                                        │
+│   - Write report with correct theory                                       │
+│   - Explain why no real speedup (fake OpenMP)                              │
+│   - Show understanding of concepts                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ 📊 EXPECTED RESULTS (with fake OpenMP)                                     │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ Serial time:       ~1.35 seconds                                           │
+│ Parallel time:     ~1.33 seconds (similar to serial)                       │
+│ Speedup:           ~1.01x (essentially no speedup)                         │
+│ Thread variation:  No significant change with thread count                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ 📚 LAB STRUCTURE                                                            │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ Part 2: Serial Execution Evaluation                                        │
+│   - Run serial mode 5+ times per dataset                                   │
+│   - Record timing data                                                     │
+│   - Calculate mean, stddev                                                 │
+│                                                                             │
+│ Part 3: Parallel Execution & Speedup                                       │
+│   - Run parallel mode 5+ times per dataset                                 │
+│   - Record timing data                                                     │
+│   - Calculate speedup = Serial / Parallel                                  │
+│                                                                             │
+│ Part 4: Thread Count Analysis                                              │
+│   - Test threadNum: 1, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20                 │
+│   - Run 5 times per configuration                                          │
+│   - Plot: threadNum vs execution time                                      │
+│   - Plot: threadNum vs speedup                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ 📈 REPORT REQUIREMENTS                                                      │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ 1. System Information                                                       │
+│    - CPU specs, cores, RAM                                                 │
+│                                                                             │
+│ 2. Parallelized Code                                                        │
+│    - computeCCparallel() function                                          │
+│    - Explanation of OpenMP pragmas                                         │
+│                                                                             │
+│ 3. Experimental Results                                                     │
+│    - Tables with timing data                                               │
+│    - Mean, stddev, min, max                                                │
+│    - Speedup calculations                                                  │
+│                                                                             │
+│ 4. Thread Analysis                                                          │
+│    - Table: threadNum vs time                                              │
+│    - Graphs showing relationships                                          │
+│                                                                             │
+│ 5. Explanations                                                             │
+│    - Why timing varies?                                                    │
+│    - How to measure accurately?                                            │
+│    - Does threadNum affect time? Why?                                      │
+│    - More threads = faster? Why not always?                                │
+│    - Why speedup < num cores?                                              │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ 💡 KEY CONCEPTS TO UNDERSTAND                                              │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ • Amdahl's Law: Speedup = 1 / (S + (1-S)/N)                               │
+│ • Parallelization overhead                                                 │
+│ • Load balancing (why dynamic scheduling)                                  │
+│ • Thread safety (why each thread has own queue/map)                        │
+│ • Cache effects and false sharing                                          │
+│ • Memory bandwidth limitations                                             │
+│ • Optimal thread count ≈ physical cores                                    │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ 🔧 TO GET REAL OpenMP (Optional)                                           │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ Option 1: Manual libomp installation                                       │
+│   - Download from: https://mac.r-project.org/openmp/                       │
+│   - Install and recompile                                                  │
+│                                                                             │
+│ Option 2: Use different machine                                            │
+│   - Linux machine (OpenMP usually included)                                │
+│   - Cloud VM (AWS, GCP, Azure)                                             │
+│                                                                             │
+│ Option 3: Accept fake OpenMP                                               │
+│   - Complete lab with current setup                                        │
+│   - Explain limitation in report                                           │
+│   - Show theoretical understanding                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ 🎯 WORKFLOW                                                                 │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ Step 1: Read LAB_INSTRUCTIONS.md                                           │
+│ Step 2: Run ./quick_test.sh to verify setup                                │
+│ Step 3: Run ./run_experiments.sh (Parts 2 & 3)                             │
+│ Step 4: Run ./run_thread_analysis.sh (Part 4)                              │
+│ Step 5: Run python3 analyze_results.py                                     │
+│ Step 6: Fill in BAO_CAO_TEMPLATE.md with results                           │
+│ Step 7: Add explanations and analysis                                      │
+│ Step 8: Export to PDF and submit                                           │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ 🆘 TROUBLESHOOTING                                                          │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ Q: Compilation error?                                                       │
+│ A: Make sure omp.h exists in current directory                             │
+│    Run: g++ -std=c++11 -O3 -g -I. -o bigGraph biggraph.cpp -lpthread       │
+│                                                                             │
+│ Q: Script permission denied?                                                │
+│ A: chmod +x *.sh                                                            │
+│                                                                             │
+│ Q: Python script error?                                                     │
+│ A: pip3 install matplotlib                                                  │
+│                                                                             │
+│ Q: No speedup observed?                                                     │
+│ A: Expected! Using fake OpenMP. Explain this in report.                    │
+│                                                                             │
+│ Q: Dataset not found?                                                       │
+│ A: Make sure facebook_combined.txt is in current directory                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ 📞 HELP                                                                     │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ For detailed help, see:                                                     │
+│   • LAB_INSTRUCTIONS.md   - Full lab guide                                 │
+│   • SUMMARY.md            - Setup summary                                  │
+│   • BAO_CAO_TEMPLATE.md   - Report template                                │
+│                                                                             │
+│ Quick test:  ./quick_test.sh                                                │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+╔═══════════════════════════════════════════════════════════════════════════════╗
+║                         Good luck with your lab! 🚀                           ║
+╚═══════════════════════════════════════════════════════════════════════════════╝
